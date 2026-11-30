@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=Екранна клавіатура
+Name[uk]=Екранна клавіатура
+Comment=Екранна клавіатура Onboard для сенсорного екрана
+Exec=onboard
+Icon=onboard
+Terminal=false
+Type=Application
+Categories=Utility;Accessibility;
+StartupNotify=false

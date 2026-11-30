@@ -1,0 +1,42 @@
+/* Touch-friendly styling for tablet */
+scrollbar slider {
+    min-width: 22px;
+    min-height: 22px;
+    border-radius: 11px;
+}
+scrollbar.vertical {
+    min-width: 24px;
+}
+scrollbar.horizontal {
+    min-height: 24px;
+}
+scrollbar button {
+    min-width: 24px;
+    min-height: 24px;
+}
+
+/* Touch targets: buttons, entries, combo-boxes */
+button {
+    min-height: 38px;
+    min-width: 38px;
+    padding: 6px 12px;
+}
+
+entry {
+    min-height: 38px;
+    padding: 6px 10px;
+}
+
+combobox button {
+    min-height: 38px;
+}
+
+treeview check, treeview radio {
+    min-height: 24px;
+    min-width: 24px;
+}
+
+checkbutton check, radiobutton radio {
+    min-height: 22px;
+    min-width: 22px;
+}

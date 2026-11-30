@@ -1,0 +1,11 @@
+[Unit]
+Description=Initialize and Unmute Medion Tablet Audio
+After=sound.target
+
+[Service]
+Type=oneshot
+ExecStart=/root/fix_sound.sh
+RemainAfterExit=true
+
+[Install]
+WantedBy=multi-user.target

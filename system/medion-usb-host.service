@@ -1,0 +1,14 @@
+[Unit]
+Description=Medion Lifetab USB OTG Host Mode Setup
+DefaultDependencies=no
+After=systemd-modules-load.service local-fs.target
+Before=sysinit.target basic.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/medion-usb-host.sh
+RemainAfterExit=yes
+
+[Install]
+WantedBy=basic.target
+
