@@ -85,6 +85,7 @@
 ├── INSTALL_FROM_ANDROID.uk.md          # Посібник з переходу з Android (українська)
 ├── LICENSE                             # Ліцензія MIT
 ├── touchscreen/
+│   ├── kernel_driver/                  # Вихідний код патченого модуля ядра Goodix GT9271
 │   ├── 99-goodix-touch.conf            # X11 калібрування сенсора Goodix
 │   ├── medion-autorotate.sh            # Скрипт автоповороту екрана та тачскріна
 │   └── medion-autorotate.service       # Systemd служба автоповороту

@@ -85,6 +85,7 @@ Complete configuration files, scripts, and systemd services to transform the **M
 ├── INSTALL_FROM_ANDROID.uk.md          # Android-to-Debian guide (Ukrainian)
 ├── LICENSE                             # MIT License
 ├── touchscreen/
+│   ├── kernel_driver/                  # Patched Goodix GT9271 kernel module (MMIO reset + config)
 │   ├── 99-goodix-touch.conf            # X11 Goodix touch calibration
 │   ├── medion-autorotate.sh            # Auto-rotate display & touch script
 │   └── medion-autorotate.service       # Systemd auto-rotate service

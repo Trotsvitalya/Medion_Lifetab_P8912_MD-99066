@@ -17,6 +17,8 @@ echo "[*] Installing Medion Lifetab P8912 configurations from: $SCRIPT_DIR"
 echo "[+] Installing required software packages..."
 apt update || true
 apt install -y \
+    build-essential \
+    linux-headers-$(uname -r) \
     iio-sensor-proxy \
     xdotool \
     python3-evdev \
@@ -30,8 +32,21 @@ apt install -y \
     x11-xserver-utils \
     x11-utils
 
-# 2. Touchscreen & Autorotation
-echo "[+] Configuring Touchscreen and Autorotation..."
+# 2. Touchscreen Driver, Calibration & Autorotation
+echo "[+] Configuring Touchscreen Driver, Calibration, and Autorotation..."
+if [ -d "$SCRIPT_DIR/touchscreen/kernel_driver" ]; then
+    echo "[+] Building and installing patched Goodix GT9271 kernel module..."
+    cd "$SCRIPT_DIR/touchscreen/kernel_driver"
+    make clean || true
+    make
+    mkdir -p "/lib/modules/$(uname -r)/updates"
+    cp goodix_ts.ko "/lib/modules/$(uname -r)/updates/goodix_ts.ko"
+    depmod -a
+    modprobe -r goodix goodix_ts 2>/dev/null || true
+    modprobe goodix_ts || true
+    cd "$SCRIPT_DIR"
+fi
+
 mkdir -p /etc/X11/xorg.conf.d
 cp "$SCRIPT_DIR/touchscreen/99-goodix-touch.conf" /etc/X11/xorg.conf.d/99-goodix-touch.conf
 cp "$SCRIPT_DIR/touchscreen/medion-autorotate.sh" /usr/local/bin/medion-autorotate.sh
